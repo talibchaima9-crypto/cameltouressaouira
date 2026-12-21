@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CamelTour Essaouira — Balades à Dromadaire & Excursions</title>
+  <meta name="description" content="Balades à dromadaire à Essaouira, dunes de Diabat, combos quad et réservation directe sur WhatsApp." />
+  <style>
+    :root {
+      --bg: #fbf7f2;
+      --surface: #ffffff;
+      --ink: #1f1a16;
+      --muted: #675d54;
+      --accent: #b85d28;
+      --accent-dark: #8e4318;
+      --sand: #efe4d6;
+      --border: #e3d5c5;
+      --whatsapp: #1fa855;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1080px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(251, 247, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 44px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--sand);
+      color: var(--accent-dark);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 22px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-size: 0.98rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--accent-dark); }
+
+    .btn-wa {
+      background: var(--whatsapp);
+      color: #fff;
+    }
+
+    .hero-card {
+      background: linear-gradient(160deg, #d78b56, #8e4318);
+      color: #fff;
+      padding: 28px;
+      border-radius: var(--radius);
+      box-shadow: 0 14px 30px rgba(31, 26, 22, 0.12);
+    }
+
+    .hero-card h2 { font-size: 1.35rem; margin-bottom: 10px; }
+    .hero-card ul { list-style: none; display: grid; gap: 10px; font-size: 0.96rem; }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .section-title { font-size: 1.8rem; margin-bottom: 8px; }
+    .section-sub { color: var(--muted); margin-bottom: 26px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .price {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+
+    /* Booking */
+    .booking-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    label { display: grid; gap: 6px; font-weight: 600; font-size: 0.92rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 12px; }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    summary { font-weight: 700; cursor: pointer; }
+    details p { color: var(--muted); margin-top: 8px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .floating-wa {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      background: var(--whatsapp);
+      color: #fff;
+      padding: 13px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding-top: 34px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">CamelTour Essaouira</a>
+      <nav class="nav-links">
+        <a href="#tours" data-i18n="navTours">Excursions</a>
+        <a href="#booking" data-i18n="navBooking">Réserver</a>
+        <a href="#faq" data-i18n="navFaq">FAQ</a>
+        <button class="lang-btn" id="langToggle" type="button">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div>
+        <span class="badge" data-i18n="badge">Essaouira • Plage & Dunes de Diabat</span>
+        <h1 data-i18n="heroTitle">Vivez l'authenticité d'Essaouira à dos de dromadaire</h1>
+        <p data-i18n="heroDesc">
+          Balades au coucher du soleil, traversée des dunes de Diabat, forêt d'arganiers et combos quad. Réservation instantanée sur WhatsApp.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#booking" data-i18n="ctaBook">Réserver maintenant</a>
+          <a class="btn btn-wa" id="heroWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <h2 data-i18n="cardTitle">Inclus dans nos sorties</h2>
+        <ul>
+          <li data-i18n="inc1">✓ Guides locaux expérimentés</li>
+          <li data-i18n="inc2">✓ Pause thé à la menthe traditionnel</li>
+          <li data-i18n="inc3">✓ Transfert / point de rendez-vous clair</li>
+          <li data-i18n="inc4">✓ Adapté aux couples, familles & groupes</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="tours" class="container">
+      <h2 class="section-title" data-i18n="toursTitle">Nos Excursions</h2>
+      <p class="section-sub" data-i18n="toursSub">Choisissez votre formule et envoyez votre demande en un clic.</p>
+
+      <div class="grid">
+        <article class="card">
+          <div>
+            <h3 data-i18n="t1Title">Balade Dunes & Plage (1h30)</h3>
+            <p data-i18n="t1Desc">Découverte de la côte atlantique et des dunes sauvages de Diabat avec pause thé.</p>
+          </div>
+          <div>
+            <div class="price" data-i18n="t1Price">Dès 25€ / pers.</div>
+            <button class="btn btn-primary select-tour" data-tour="Balade Dunes & Plage (1h30)" style="margin-top:10px;width:100%" data-i18n="selectBtn">Choisir cette sortie</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3 data-i18n="t2Title">Coucher du Soleil à Diabat (2h)</h3>
+            <p data-i18n="t2Desc">Le moment le plus photogénique de la journée entre forêt d'arganiers et océan.</p>
+          </div>
+          <div>
+            <div class="price" data-i18n="t2Price">Dès 35€ / pers.</div>
+            <button class="btn btn-primary select-tour" data-tour="Coucher du Soleil à Diabat (2h)" style="margin-top:10px;width:100%" data-i18n="selectBtn">Choisir cette sortie</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3 data-i18n="t3Title">Combo Dromadaire + Quad</h3>
+            <p data-i18n="t3Desc">Sensations fortes en quad suivies d'une balade paisible à dromadaire.</p>
+          </div>
+          <div>
+            <div class="price" data-i18n="t3Price">Dès 65€ / pers.</div>
+            <button class="btn btn-primary select-tour" data-tour="Combo Dromadaire + Quad" style="margin-top:10px;width:100%" data-i18n="selectBtn">Choisir cette sortie</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="booking" class="container">
+      <h2 class="section-title" data-i18n="bookTitle">Réservation Rapide WhatsApp</h2>
+      <p class="section-sub" data-i18n="bookSub">Remplissez ces informations pour ouvrir votre message pré-rempli.</p>
+
+      <form class="booking-box" id="bookingForm">
+        <label>
+          <span data-i18n="lblName">Nom complet</span>
+          <input type="text" id="name" required placeholder="Ex: Youssef / Sarah" />
+        </label>
+
+        <label>
+          <span data-i18n="lblTour">Excursion</span>
+          <select id="tour">
+            <option value="Balade Dunes & Plage (1h30)">Balade Dunes & Plage (1h30)</option>
+            <option value="Coucher du Soleil à Diabat (2h)">Coucher du Soleil à Diabat (2h)</option>
+            <option value="Combo Dromadaire + Quad">Combo Dromadaire + Quad</option>
+          </select>
+        </label>
+
+        <label>
+          <span data-i18n="lblDate">Date souhaitée</span>
+          <input type="date" id="date" required />
+        </label>
+
+        <label>
+          <span data-i18n="lblPeople">Nombre de personnes</span>
+          <input type="number" id="people" min="1" max="30" value="2" required />
+        </label>
+
+        <label style="grid-column: 1 / -1;">
+          <span data-i18n="lblNotes">Message / Hôtel à Essaouira</span>
+          <textarea id="notes" rows="3" placeholder="Heure préférée, enfants, questions..."></textarea>
+        </label>
+
+        <div style="grid-column: 1 / -1;">
+          <button class="btn btn-wa" type="submit" style="width:100%" data-i18n="sendWa">Envoyer sur WhatsApp</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="faq" class="container">
+      <h2 class="section-title">FAQ</h2>
+      <div class="faq-list">
+        <details>
+          <summary data-i18n="q1">Faut-il savoir monter un dromadaire ?</summary>
+          <p data-i18n="a1">Non, nos dromadaires sont calmes et nos guides vous accompagnent du départ jusqu'au retour.</p>
+        </details>
+        <details>
+          <summary data-i18n="q2">Que faut-il prévoir ?</summary>
+          <p data-i18n="a2">Chaussures fermées ou baskets, lunettes de soleil, crème solaire et une veste légère pour le soir.</p>
+        </details>
+        <details>
+          <summary data-i18n="q3">Comment se confirme la réservation ?</summary>
+          <p data-i18n="a3">Directement par message WhatsApp avec notre équipe selon vos disponibilités.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> CamelTour Essaouira — <span data-i18n="footer">Excursions à Essaouira, Maroc</span>
+    </div>
+  </footer>
+
+  <a class="floating-wa" id="floatWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+
+  <script>
+    const WHATSAPP_NUMBER = "212703293684";
+
+    const translations = {
+      fr: {
+        navTours: "Excursions", navBooking: "Réserver", navFaq: "FAQ",
+        badge: "Essaouira • Plage & Dunes de Diabat",
+        heroTitle: "Vivez l'authenticité d'Essaouira à dos de dromadaire",
+        heroDesc: "Balades au coucher du soleil, traversée des dunes de Diabat, forêt d'arganiers et combos quad. Réservation instantanée sur WhatsApp.",
+        ctaBook: "Réserver maintenant",
+        cardTitle: "Inclus dans nos sorties",
+        inc1: "✓ Guides locaux expérimentés", inc2: "✓ Pause thé à la menthe traditionnel",
+        inc3: "✓ Transfert / point de rendez-vous clair", inc4: "✓ Adapté aux couples, familles & groupes",
+        toursTitle: "Nos Excursions", toursSub: "Choisissez votre formule et envoyez votre demande en un clic.",
+        t1Title: "Balade Dunes & Plage (1h30)", t1Desc: "Découverte de la côte atlantique et des dunes sauvages de Diabat avec pause thé.", t1Price: "Dès 25€ / pers.",
+        t2Title: "Coucher du Soleil à Diabat (2h)", t2Desc: "Le moment le plus photogénique de la journée entre forêt d'arganiers et océan.", t2Price: "Dès 35€ / pers.",
+        t3Title: "Combo Dromadaire + Quad", t3Desc: "Sensations fortes en quad suivies d'une balade paisible à dromadaire.", t3Price: "Dès 65€ / pers.",
+        selectBtn: "Choisir cette sortie",
+        bookTitle: "Réservation Rapide WhatsApp", bookSub: "Remplissez ces informations pour ouvrir votre message pré-rempli.",
+        lblName: "Nom complet", lblTour: "Excursion", lblDate: "Date souhaitée", lblPeople: "Nombre de personnes", lblNotes: "Message / Hôtel à Essaouira",
+        sendWa: "Envoyer sur WhatsApp",
+        q1: "Faut-il savoir monter un dromadaire ?", a1: "Non, nos dromadaires sont calmes et nos guides vous accompagnent du départ jusqu'au retour.",
+        q2: "Que faut-il prévoir ?", a2: "Chaussures fermées ou baskets, lunettes de soleil, crème solaire et une veste légère pour le soir.",
+        q3: "Comment se confirme la réservation ?", a3: "Directement par message WhatsApp avec notre équipe selon vos disponibilités.",
+        footer: "Excursions à Essaouira, Maroc"
+      },
+      en: {
+        navTours: "Tours", navBooking: "Book", navFaq: "FAQ",
+        badge: "Essaouira • Beach & Diabat Dunes",
+        heroTitle: "Experience authentic Essaouira on camelback",
+        heroDesc: "Sunset rides, Diabat dunes, argan forest trails, and quad combos. Instant WhatsApp booking.",
+        ctaBook: "Book now",
+        cardTitle: "Included in our tours",
+        inc1: "✓ Experienced local guides", inc2: "✓ Traditional mint tea break",
+        inc3: "✓ Clear meeting / pickup details", inc4: "✓ Great for couples, families & groups",
+        toursTitle: "Our Tours", toursSub: "Pick your experience and send your request in one click.",
+        t1Title: "Dunes & Beach Ride (1.5h)", t1Desc: "Explore the Atlantic coast and wild Diabat dunes with a tea break.", t1Price: "From €25 / person",
+        t2Title: "Diabat Sunset Ride (2h)", t2Desc: "Golden hour between argan trees and the ocean.", t2Price: "From €35 / person",
+        t3Title: "Camel + Quad Combo", t3Desc: "Quad adrenaline followed by a calm camel ride.", t3Price: "From €65 / person",
+        selectBtn: "Select this tour",
+        bookTitle: "Quick WhatsApp Booking", bookSub: "Fill in your details to open a pre-filled WhatsApp message.",
+        lblName: "Full name", lblTour: "Tour", lblDate: "Preferred date", lblPeople: "Guests", lblNotes: "Notes / Hotel in Essaouira",
+        sendWa: "Send on WhatsApp",
+        q1: "Do I need riding experience?", a1: "No, our camels are gentle and guides assist you from start to finish.",
+        q2: "What should I bring?", a2: "Closed shoes or sneakers, sunglasses, sunscreen, and a light jacket for evening.",
+        q3: "How is booking confirmed?", a3: "Directly via WhatsApp with our team based on availability.",
+        footer: "Tours in Essaouira, Morocco"
+      }
+    };
+
+    let currentLang = "fr";
+    const langToggle = document.getElementById("langToggle");
+
+    function applyLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      langToggle.textContent = lang === "fr" ? "EN" : "FR";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang][key]) el.textContent = translations[lang][key];
+      });
+    }
+
+    langToggle.addEventListener("click", () => applyLang(currentLang === "fr" ? "en" : "fr"));
+
+    function buildWaUrl(text) {
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
+
+    const defaultMsg = "Bonjour CamelTour Essaouira, je souhaite des informations sur vos excursions.";
+    document.getElementById("heroWa").href = buildWaUrl(defaultMsg);
+    document.getElementById("floatWa").href = buildWaUrl(defaultMsg);
+
+    document.querySelectorAll(".select-tour").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const tour = btn.getAttribute("data-tour");
+        document.getElementById("tour").value = tour;
+        document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const tour = document.getElementById("tour").value;
+      const date = document.getElementById("date").value;
+      const people = document.getElementById("people").value;
+      const notes = document.getElementById("notes").value.trim();
+
+      const msg =
+        `Bonjour CamelTour Essaouira 👋\n` +
+        `Nom: ${name}\n` +
+        `Excursion: ${tour}\n` +
+        `Date: ${date}\n` +
+        `Personnes: ${people}\n` +
+        (notes ? `Notes: ${notes}` : "");
+
+      window.open(buildWaUrl(msg), "_blank", "noopener");
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
